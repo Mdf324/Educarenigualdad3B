@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Jornada Educar en Igualdad 2026 | Memoria Femicidios Córdoba 2016</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #fef7f0;
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            color: #2d1b1b;
+            line-height: 1.5;
+            padding: 2rem 1rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 2rem;
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.15);
+            overflow: hidden;
+            padding: 2rem 1.5rem;
+        }
+
+        h1 {
+            font-size: 2rem;
+            border-left: 8px solid #b91c1c;
+            padding-left: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: #3b0b0b;
+        }
+
+        .subtitulo {
+            color: #5e3a2e;
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+            font-size: 1.1rem;
+            border-bottom: 2px dotted #f1cfb5;
+            padding-bottom: 0.75rem;
+        }
+
+        .contexto {
+            background: #f9ede4;
+            padding: 1.2rem 1.5rem;
+            border-radius: 1.5rem;
+            margin: 1.5rem 0;
+            font-size: 1rem;
+            border-left: 5px solid #b0302a;
+        }
+
+        .badge {
+            background: #2c1e1a;
+            color: #fce8db;
+            display: inline-block;
+            padding: 0.2rem 0.8rem;
+            border-radius: 2rem;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-bottom: 0.8rem;
+        }
+
+        .grid-victimas {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.2rem;
+            margin: 2rem 0;
+        }
+
+        .card {
+            background: #fffaf5;
+            border-radius: 1.2rem;
+            border: 1px solid #ffddd3;
+            padding: 1rem;
+            transition: all 0.2s ease;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+        }
+
+        .card:hover {
+            background: #fff5ee;
+            border-color: #e6bfa8;
+        }
+
+        .nombre {
+            font-weight: 800;
+            font-size: 1.25rem;
+            color: #a1221a;
+            letter-spacing: -0.2px;
+        }
+
+        .edad {
+            font-weight: 500;
+            background: #f0e2d8;
+            display: inline-block;
+            padding: 0.2rem 0.6rem;
+            border-radius: 1rem;
+            font-size: 0.75rem;
+            margin-left: 0.5rem;
+        }
+
+        .detalle {
+            font-size: 0.85rem;
+            margin-top: 0.6rem;
+            color: #3f2a21;
+            border-left: 2px solid #e3c3b0;
+            padding-left: 0.7rem;
+        }
+
+        .localidad {
+            font-size: 0.75rem;
+            margin-top: 0.5rem;
+            color: #8b5a48;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .instrucciones {
+            background: #f6efe8;
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            margin: 2rem 0 1.8rem 0;
+        }
+
+        .grupos-box {
+            background: #ffffff;
+            border-radius: 1.2rem;
+            padding: 1rem 1.5rem;
+            margin: 1rem 0;
+            border: 1px solid #e7cfc1;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+            font-size: 0.85rem;
+        }
+
+        th, td {
+            border: 1px solid #e2cfc0;
+            padding: 0.6rem;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        th {
+            background-color: #c8513a20;
+            color: #5c2b1f;
+        }
+
+        .material-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .material-item {
+            background: #fff2e6;
+            padding: 0.4rem 1rem;
+            border-radius: 2rem;
+            font-size: 0.85rem;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-link {
+            background: none;
+            border: none;
+            color: #b7472e;
+            font-weight: 600;
+            text-decoration: underline;
+            cursor: pointer;
+        }
+
+        footer {
+            margin-top: 2.5rem;
+            text-align: center;
+            font-size: 0.75rem;
+            color: #b38b76;
+            border-top: 1px solid #f3e0d4;
+            padding-top: 1.5rem;
+        }
+
+        h2 {
+            font-size: 1.6rem;
+            margin: 1rem 0 0.5rem 0;
+            color: #552e22;
+        }
+
+        h3 {
+            font-weight: 600;
+            font-size: 1.2rem;
+            margin: 1rem 0 0.5rem 0;
+            color: #81412f;
+        }
+
+        /* Estilos para el cierre reflexivo */
+        .reflexion-cierre {
+            background: #eceae3;
+            border-radius: 1.5rem;
+            padding: 1.8rem;
+            margin: 2rem 0 1rem 0;
+            border-left: 8px solid #8e2c1d;
+        }
+        .reflexion-cierre h2 {
+            margin-top: 0;
+            color: #622a1c;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .preguntas-reflexivas {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 1.2rem 0;
+        }
+        .pregunta-card {
+            background: white;
+            border-radius: 1rem;
+            padding: 1rem;
+            flex: 1 1 200px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+        }
+        .pregunta-card p:first-child {
+            font-weight: 800;
+            color: #a33b2a;
+        }
+        .dinamica-palabra {
+            background: #fff5ea;
+            border-radius: 1rem;
+            padding: 1rem;
+            margin-top: 1rem;
+            text-align: center;
+        }
+
+        @media (max-width: 680px) {
+            .container {
+                padding: 1rem;
+            }
+            h1 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="badge">3er año B · Proyecto de memoria colectiva</div>
+    <h1>📅 Jornada Educar en Igualdad 2026</h1>
+    <div class="subtitulo">23 mujeres asesinadas por violencia de género. Investigamos, recordamos, visibilizamos.</div>
+
+    <div class="contexto">
+        📍 <strong>Contexto provincial:</strong> Durante 2016 se registraron <strong>23 femicidios</strong> en la provincia de Córdoba, la cifra más alta de los últimos tres años. El registro incluye crímenes cometidos por parejas, exparejas, o en contextos de violencia de género, incluyendo femicidios vinculados. Cada número representa una historia, una vida arrancada. Con esta actividad vamos a honrar su memoria y generar conciencia en nuestra escuela.
+    </div>
+
+    <!-- LISTADO COMPLETO DE 23 VICTIMAS SEGÚN LA VOZ + DATOS ADICIONALES -->
+    <h2>✍️ Las 23 víctimas</h2>
+    <p style="margin-bottom: 0.5rem;">Cada grupo investigará el caso de <strong>3 o 4 mujeres</strong>. Sus nombres y rostros serán parte de los banderines que colgaremos en el colegio.</p>
+    
+    <div class="grid-victimas" id="lista-femicidios">
+        <!-- Los datos se cargarán dinámicamente desde JS para mantener orden y claridad, pero también los dejamos inline -->
+    </div>
+
+    <!-- ASIGNACIÓN SUGERIDA POR GRUPOS -->
+    <div class="instrucciones">
+        <h2>📌 Organización del trabajo</h2>
+        <p><strong>Cada grupo de 4 o 5 integrantes</strong> recibirá un bloque de <strong>3 o 4 víctimas</strong> para investigar. La información la obtendrán usando sus celulares (noticias, registro de La Voz, datos complementarios).</p>
+        
+        <div class="grupos-box">
+            <h3>📋 Distribución sugerida (6 grupos, 23 casos)</h3>
+            <table>
+                <thead>
+                    <tr><th>Grupo</th><th>N° de víctimas</th><th>Nombres asignados</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>Grupo 1</strong></td><td>4</td><td>Leonela del Valle Cabrera, Lorna Mateluna Sala, Micaela Gutiérrez, Yamila Garay</td></tr>
+                    <tr><td><strong>Grupo 2</strong></td><td>4</td><td>Marta Elizabeth Balmaceda, Lis Funes, Johana Altamirano, Carina Drigani</td></tr>
+                    <tr><td><strong>Grupo 3</strong></td><td>4</td><td>Celeste Montes, Stella Trey, Patricia Márquez, Brisa Ayelén Argüello</td></tr>
+                    <tr><td><strong>Grupo 4</strong></td><td>4</td><td>Maribel Cuello, Nadia Soledad Gatica, Camila Carletti, Natalia Padilla</td></tr>
+                    <tr><td><strong>Grupo 5</strong></td><td>4</td><td>Samantha Yoerg, María Magdalena Ramírez, Claudia Carrizo, Rosana del Valle Salinas</td></tr>
+                    <tr><td><strong>Grupo 6</strong></td><td>3</td><td>Leónida Soto, Brenda Arnoletto, Guadalupe Soledad Herz</td></tr>
+                </tbody>
+            </table>
+            <p style="font-size: 0.85rem; margin-top: 0.5rem;">✨ <em>Si su grupo tiene menos integrantes pueden ajustar, pero asegúrense de investigar cada caso asignado con profundidad y respeto.</em></p>
+        </div>
+
+        <h3>🎨 Materiales que usaremos en clase</h3>
+        <div class="material-list">
+            <span class="material-item">📄 6 afiches blancos</span>
+            <span class="material-item">🖍️ Fibrones (colores varios)</span>
+            <span class="material-item">✂️ Tijera</span>
+            <span class="material-item">🖇️ Plasticola / adhesivo</span>
+            <span class="material-item">🟢 Cartulina verde</span>
+            <span class="material-item">🟡 Cartulina amarilla</span>
+            <span class="material-item">🔴 Cartulina roja</span>
+            <span class="material-item">📱 Celular para investigar</span>
+        </div>
+
+        <h3>📸 Fotos e impresión</h3>
+        <p>Si consiguen una fotografía de alguna de las víctimas (búsqueda ética en medios y sitios de memoria), pueden <strong>imprimirla en blanco y negro, tamaño 8x10 cm aprox.</strong> para incluirla en el banderín. Si no consiguen imagen, diseñarán el banderín con su nombre, edad, una pequeña frase o símbolo que represente su memoria.</p>
+    </div>
+
+    <!-- PASOS DE LA ACTIVIDAD -->
+    <h2>📝 Desarrollo de la actividad paso a paso</h2>
+    <div style="background: #fef6f0; border-radius: 1.2rem; padding: 1rem 1.8rem; margin-bottom: 1.8rem;">
+        <ol style="margin-left: 1.2rem; display: flex; flex-direction: column; gap: 0.8rem;">
+            <li><strong>🔎 Investigación digital (20-25 min):</strong> cada grupo busca información sobre sus 3 o 4 mujeres asignadas: nombre completo, edad, localidad, contexto del femicidio, datos relevantes (vínculo con el agresor, si hubo abuso, etc.). Registrar en hoja de apuntes o en el bloc de notas.</li>
+            <li><strong>📌 Síntesis por víctima:</strong> extraer los puntos clave para después plasmarlos en el banderín. Se sugiere incluir: nombre, edad, fecha (aproximada), localidad, un breve homenaje.</li>
+            <li><strong>🎨 Diseño de banderines (30-40 min):</strong> Usando los afiches blancos, cada grupo recorta una forma de banderín (triangular, rectangular, ondulado). <br> 
+                ➕ Por cada víctima investigada, <strong>confeccionarán un banderín individual</strong> (con su nombre + rostro si consiguieron foto + algún símbolo). <br>
+                Usar cartulinas de colores para hacer detalles (flores, lazos violetas, bordes). Los fibrones para escribir mensajes como "Presente", "Justicia", o el nombre de la mujer.
+            </li>
+            <li><strong>🪢 Armado colectivo:</strong> Una vez terminados todos los banderines, se atan a una cuerda o se pegan en una pared/mural del colegio, formando una instalación de memoria. Cada grupo expondrá brevemente los nombres que investigaron y algo que les haya impactado.</li>
+            <li><strong>💬 Reflexión final:</strong> Puesta en común sobre la importancia de visibilizar la violencia de género y el rol de la educación para prevenir femicidios.</li>
+        </ol>
+    </div>
+
+    <!-- RECOMENDACIONES PEDAGÓGICAS -->
+    <div style="background: #e9e1d9; border-radius: 1rem; padding: 1rem 1.5rem; margin-bottom: 1.5rem;">
+        <h3 style="margin: 0 0 0.3rem 0;">⚠️ Cuidados y abordaje sensible</h3>
+        <p>Esta actividad trata sobre violencia extrema. Es importante tratarla con respeto, sin morbo ni revictimización. Evitemos compartir detalles gráficos innecesarios. El objetivo es <strong>memoria, conciencia y compromiso social</strong>. Si algún estudiante se siente incómodo, puede hablar con el docente o solicitar adaptación.</p>
+    </div>
+
+    <!-- ========== SECCIÓN DE CIERRE REFLEXIVO ========== -->
+    <div class="reflexion-cierre">
+        <h2>🌀 Cierre reflexivo: palabras que no se olvidan</h2>
+        <p>Después de confeccionar los banderines y armar la instalación colectiva, destinaremos <strong>15-20 minutos</strong> para compartir una reflexión profunda. El objetivo no es solo recordar, sino también pensar cómo construir futuros libres de violencias.</p>
+
+        <div class="preguntas-reflexivas">
+            <div class="pregunta-card">
+                <p>🔹 Pregunta grupal 1</p>
+                <p>¿Qué emociones o sensaciones les generó investigar la historia de estas mujeres? ¿Por qué creen que es importante nombrarlas una por una?</p>
+            </div>
+            <div class="pregunta-card">
+                <p>🔹 Pregunta grupal 2</p>
+                <p>¿Qué patrones o factores en común observan en los femicidios de Córdoba 2016? (edad, vínculo con el agresor, lugar donde ocurrió)</p>
+            </div>
+            <div class="pregunta-card">
+                <p>🔹 Pregunta grupal 3</p>
+                <p>¿De qué manera el “banderín” como símbolo puede ayudar a visibilizar la violencia de género en nuestra escuela y comunidad?</p>
+            </div>
+            <div class="pregunta-card">
+                <p>🔹 Pregunta grupal 4</p>
+                <p>¿Qué acciones concretas podemos llevar a cabo como estudiantes para promover el respeto, la igualdad y la denuncia temprana?</p>
+            </div>
+        </div>
+
+        <div class="dinamica-palabra">
+            <h3 style="margin: 0 0 0.5rem 0;">📢 Dinámica “Una palabra, un compromiso”</h3>
+            <p>Cada integrante del grupo escribe en un pequeño papel <strong>UNA SOLA PALABRA</strong> que represente su compromiso personal para ayudar a prevenir la violencia de género (por ejemplo: <em>escuchar, respetar, denunciar, acompañar, educar, empatía, justicia</em>). Luego, en ronda, comparten la palabra y la pegan alrededor de los banderines, formando un mural colectivo de promesas.</p>
+            <p style="margin-top: 0.5rem; font-size: 0.9rem;"><strong>Alternativa de cierre:</strong> hacer una lectura colectiva de los nombres de las 23 víctimas en voz alta, como acto simbólico de memoria.</p>
+        </div>
+
+        <p style="margin-top: 1rem; font-style: italic; background: #f6e3d9; padding: 0.6rem; border-radius: 1rem; text-align: center;">“No es un número, es una historia que nos llama a actuar.”</p>
+    </div>
+    <!-- ========== FIN SECCIÓN REFLEXIVA ========== -->
+
+    <footer>
+        Fuente: Registro de femicidios 2016 - La Voz del Interior (Córdoba). Datos reconstruidos con fines educativos. <br>
+        Actividad elaborada para 3er año B · Bandera de memoria colectiva · Ni una menos 🏴‍☠️
+    </footer>
+</div>
+
+<script>
+    // Base de datos completa de las 23 víctimas basada en la información provista por el docente.
+    const victimas = [
+        { nombre: "Leonela del Valle Cabrera", edad: 16, detalle: "Asesinada de un disparo por su novio de 37 años. 15 de enero.", localidad: "Córdoba (zona rural)" },
+        { nombre: "Lorna Mateluna Sala", edad: 43, detalle: "Abusada y golpeada en San Marcos Sierras. 22 de enero.", localidad: "San Marcos Sierras" },
+        { nombre: "Micaela Gutiérrez", edad: 25, detalle: "Asesinada por su exnovio en Capital. 13 de marzo.", localidad: "Córdoba Capital" },
+        { nombre: "Yamila Garay", edad: 21, detalle: "Ultimada por su exnovio en Punilla. 29 de marzo.", localidad: "Punilla" },
+        { nombre: "Marta Elizabeth Balmaceda", edad: 44, detalle: "Su pareja la mató a puñaladas en Capital. 31 de marzo.", localidad: "Córdoba Capital" },
+        { nombre: "Lis Funes", edad: 43, detalle: "Su expareja la mató a puñaladas en La Calera. 27 de abril.", localidad: "La Calera" },
+        { nombre: "Johana Altamirano", edad: 19, detalle: "Asesinada en Alta Gracia. El femicidio fue elevado a juicio. 28 de abril.", localidad: "Alta Gracia" },
+        { nombre: "Carina Drigani", edad: 44, detalle: "Encontrada muerta en un arroyo de Icho Cruz. Sospechoso su pareja. 5 de mayo.", localidad: "Icho Cruz" },
+        { nombre: "Celeste Montes", edad: 30, detalle: "Asesinada por un policía en Capital. 5 de mayo.", localidad: "Córdoba Capital" },
+        { nombre: "Stella Trey", edad: 26, detalle: "Ultimada de un golpe en Canals. 22 de junio.", localidad: "Canals" },
+        { nombre: "Patricia Márquez", edad: 50, detalle: "Asesinada por su concubino en Tanti. 7 de julio.", localidad: "Tanti" },
+        { nombre: "Brisa Ayelén Argüello", edad: 17, detalle: "Asesinada por su padrastro cerca de La Para. 10 de julio.", localidad: "La Para" },
+        { nombre: "Maribel Cuello", edad: 22, detalle: "Ultimada en Santa María de Punilla. 19 de julio.", localidad: "Santa María de Punilla" },
+        { nombre: "Nadia Soledad Gatica", edad: 31, detalle: "Su concubino la mató en paraje La Gilda y luego se suicidó. 25 de julio.", localidad: "Paraje La Gilda" },
+        { nombre: "Camila Carletti", edad: 22, detalle: "Asesinada en Adelia María. 12 de septiembre.", localidad: "Adelia María" },
+        { nombre: "Natalia Padilla", edad: 42, detalle: "Apuñalada fuera del predio de Ersa en Córdoba. Detuvieron al concubino. 12 de octubre.", localidad: "Córdoba Capital" },
+        { nombre: "Samantha Yoerg", edad: 22, detalle: "Asesinada a golpes en General Cabrera. Su concubino confesó. 14 de octubre.", localidad: "General Cabrera" },
+        { nombre: "María Magdalena Ramírez", edad: 34, detalle: "Asesinada en Sebastián Elcano por un hombre con quien tenía relación. 14 de octubre.", localidad: "Sebastián Elcano" },
+        { nombre: "Claudia Carrizo", edad: 43, detalle: "Interceptada por su ex y apuñalada en Las Tapias. 23 de octubre.", localidad: "Las Tapias" },
+        { nombre: "Rosana del Valle Salinas", edad: 30, detalle: "Apuñalada en paraje La Pampa. Detuvieron a su expareja. 29 de octubre.", localidad: "Paraje La Pampa" },
+        { nombre: "Leónida Soto", edad: 80, detalle: "Asesinada por su esposo en barrio Yofre Sur. 4 de noviembre.", localidad: "Córdoba Capital (Yofre Sur)" },
+        { nombre: "Brenda Arnoletto", edad: 24, detalle: "Abusada y asesinada en una obra en construcción en Pozo del Molle.", localidad: "Pozo del Molle" },
+        { nombre: "Guadalupe Soledad Herz", edad: 28, detalle: "Asesinada a puñaladas por su ex en Washington. Víctima nº23.", localidad: "Washington" }
+    ];
+
+    // Renderizar las tarjetas en el grid
+    const gridContainer = document.getElementById("lista-femicidios");
+    if (gridContainer) {
+        victimas.forEach(v => {
+            const card = document.createElement("div");
+            card.className = "card";
+            card.innerHTML = `
+                <div class="nombre">${v.nombre} <span class="edad">${v.edad} años</span></div>
+                <div class="detalle">${v.detalle}</div>
+                <div class="localidad">📍 ${v.localidad}</div>
+            `;
+            gridContainer.appendChild(card);
+        });
+    }
+
+    console.log("Total de víctimas cargadas:", victimas.length);
+</script>
+
+</body>
+</html>
